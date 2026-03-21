@@ -1,0 +1,38 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 2rem;
+}
+
+.cat {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.56rem;
+  color: var(--accent3);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 1.2rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid rgba(31, 21, 16, 0.9);
+}
+.row:last-child { border-bottom: none; }
+
+.name { font-size: 0.8rem; color: var(--text); }
+
+.track {
+  width: 64px;
+  height: 2px;
+  background: var(--border);
+}
+
+.fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+}

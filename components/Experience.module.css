@@ -1,0 +1,72 @@
+.card {
+  background: rgba(13, 9, 8, 0.85);
+  border: 1px solid var(--border);
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.2s;
+  backdrop-filter: blur(4px);
+}
+.card:hover { border-color: rgba(255, 106, 0, 0.35); }
+
+.accent {
+  position: absolute;
+  top: 0; left: 0;
+  width: 2px; height: 100%;
+  background: linear-gradient(to bottom, var(--accent), var(--accent2), transparent);
+}
+
+.top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.role {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.company {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.63rem;
+  color: var(--accent);
+  letter-spacing: 2px;
+  margin-top: 0.25rem;
+}
+
+.period {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.58rem;
+  color: var(--accent3);
+  letter-spacing: 2px;
+  border: 1px solid rgba(255, 179, 71, 0.25);
+  padding: 0.25rem 0.7rem;
+}
+
+.bullets {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+.bullets li {
+  font-size: 0.82rem;
+  color: var(--muted);
+  line-height: 1.8;
+  padding-left: 1.2rem;
+  position: relative;
+}
+.bullets li::before {
+  content: '→';
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-size: 0.7rem;
+}
+.bullets li strong { color: var(--text); }

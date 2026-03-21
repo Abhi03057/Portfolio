@@ -1,0 +1,79 @@
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 1.2rem;
+}
+
+.card {
+  background: rgba(13, 9, 8, 0.88);
+  border: 1px solid var(--border);
+  padding: 1.6rem 1.8rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.25s, transform 0.25s;
+  text-decoration: none;
+  display: block;
+  backdrop-filter: blur(4px);
+}
+.card:hover {
+  border-color: rgba(255, 179, 71, 0.4);
+  transform: translateY(-3px);
+}
+
+.stripe {
+  position: absolute;
+  top: 0; right: 0;
+  width: 2px; height: 100%;
+  background: linear-gradient(to bottom, var(--accent3), var(--accent2), transparent);
+}
+
+.icon {
+  width: 34px;
+  height: 34px;
+  border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  font-size: 0.95rem;
+  color: var(--accent3);
+}
+
+.issuer {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.56rem;
+  color: var(--accent3);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.title {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1rem;
+}
+
+.sub {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.54rem;
+  color: var(--muted);
+}
+
+.view {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.56rem;
+  color: var(--accent3);
+  letter-spacing: 1px;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.card:hover .view { opacity: 1; }

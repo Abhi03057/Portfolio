@@ -1,0 +1,244 @@
+.hero {
+  min-height: 92vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5rem 3rem 3rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 4rem;
+}
+
+
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.badge {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.58rem;
+  color: var(--accent);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  border: 1px solid rgba(255, 106, 0, 0.3);
+  padding: 0.3rem 0.9rem;
+}
+
+.hline {
+  flex: 1;
+  max-width: 80px;
+  height: 1px;
+  background: linear-gradient(90deg, rgba(255, 106, 0, 0.5), transparent);
+}
+
+.h1 {
+  font-size: clamp(2.6rem, 7vw, 6rem);
+  font-weight: 800;
+  line-height: 0.95;
+  max-width: 900px;
+  margin-bottom: 0.6rem;
+  letter-spacing: -2px;
+}
+
+.o1 {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--accent);
+}
+
+.o2 {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--accent2);
+}
+
+.role {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.76rem;
+  color: var(--accent3);
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+}
+
+.desc {
+  font-family: 'Space Mono', monospace;
+  font-size: 0.73rem;
+  color: var(--muted);
+  max-width: 520px;
+  line-height: 2.1;
+  margin-bottom: 3rem;
+}
+
+.hl { color: var(--accent3); }
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.56rem;
+  color: var(--muted);
+  letter-spacing: 2px;
+}
+
+.statusDot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.35; transform: scale(0.8); }
+}
+
+/* ── RIGHT — photo ── */
+/* ── RIGHT — photo ── */
+.right {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.imgWrap {
+  position: relative;
+  width: 320px;
+  height: 420px;
+}
+
+/* layered glow rings */
+.imgGlow {
+  position: absolute;
+  inset: -30px;
+  background: radial-gradient(circle, rgba(255, 106, 0, 0.22) 0%, rgba(255, 34, 0, 0.08) 50%, transparent 70%);
+  z-index: 0;
+  border-radius: 2px;
+}
+
+/* subtle scanline overlay for techy feel */
+.imgWrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent,
+    transparent 3px,
+    rgba(0, 0, 0, 0.08) 3px,
+    rgba(0, 0, 0, 0.08) 4px
+  );
+  z-index: 3;
+  pointer-events: none;
+}
+
+.img {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  filter: grayscale(15%) contrast(1.08) brightness(0.92);
+  display: block;
+}
+
+/* orange tint overlay */
+.imgWrap::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    160deg,
+    rgba(255, 106, 0, 0.08) 0%,
+    transparent 50%,
+    rgba(255, 34, 0, 0.06) 100%
+  );
+  z-index: 2;
+  pointer-events: none;
+}
+
+.imgBorder {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(255, 106, 0, 0.4);
+  z-index: 4;
+  pointer-events: none;
+}
+
+/* bottom-right corner — orange */
+.imgBorder::before {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  right: -8px;
+  width: 50px;
+  height: 50px;
+  border-bottom: 2px solid var(--accent);
+  border-right: 2px solid var(--accent);
+}
+
+/* top-left corner — red */
+.imgBorder::after {
+  content: '';
+  position: absolute;
+  top: -8px;
+  left: -8px;
+  width: 50px;
+  height: 50px;
+  border-top: 2px solid var(--accent2);
+  border-left: 2px solid var(--accent2);
+}
+
+/* floating tag below image */
+.imgTag {
+  position: absolute;
+  bottom: -18px;
+  left: 0;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.52rem;
+  color: var(--accent);
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  border-left: 2px solid var(--accent);
+  padding-left: 0.6rem;
+}
+
+/* ── SCROLL ── */
+.scroll {
+  position: absolute;
+  bottom: 2.5rem;
+  right: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: 'Space Mono', monospace;
+  font-size: 0.5rem;
+  color: var(--muted);
+  letter-spacing: 3px;
+}
+
+.scrollTrack {
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, var(--muted), transparent);
+}
