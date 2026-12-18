@@ -20,9 +20,11 @@ function Links({ p, fill }: { p: Project; fill?: boolean }) {
   const cls = `${styles.btn} ${fill ? styles.btnFill : ''}`
   return (
     <>
-      <a className={cls} href={p.link} target="_blank" rel="noopener noreferrer">
-        GitHub <span aria-hidden="true">↗</span>
-      </a>
+      {p.link && (
+        <a className={cls} href={p.link} target="_blank" rel="noopener noreferrer">
+          GitHub <span aria-hidden="true">↗</span>
+        </a>
+      )}
       {m.live && (
         <a className={`${styles.btn} ${fill ? '' : styles.btnFill}`} href={m.live} target="_blank" rel="noopener noreferrer">
           Live <span aria-hidden="true">↗</span>

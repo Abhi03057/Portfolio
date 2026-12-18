@@ -154,9 +154,11 @@ const PUBLIC: Command[] = [
             <div>
               <Dim>stack:</Dim> {p.stack.join(' · ')}
             </div>
-            <div>
-              <Dim>code:</Dim> <A href={p.link}>{p.link.replace('https://', '')}</A>
-            </div>
+            {p.link && (
+              <div>
+                <Dim>code:</Dim> <A href={p.link}>{p.link.replace('https://', '')}</A>
+              </div>
+            )}
           </div>
         )
         return
@@ -168,7 +170,7 @@ const PUBLIC: Command[] = [
             <div key={p.num} className={s.listRow}>
               <Dim>{p.num}</Dim>
               <span>
-                <A href={p.link}>{p.title}</A>
+                {p.link ? <A href={p.link}>{p.title}</A> : p.title}
                 <br />
                 <Dim>{p.stack.slice(0, 4).join(' · ')}</Dim>
               </span>

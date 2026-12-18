@@ -117,6 +117,15 @@ const GLYPH: Record<IconKind, ReactNode> = {
       <rect x="26.200" y="27" width="4.600" height="3.200" fill={BLUE} />
     </AppBase>
   ),
+  // a chequered flag on a pole
+  f1: (
+    <AppBase>
+      <path d="M11 15v18" stroke="#f2ecdf" strokeWidth="2" strokeLinecap="round" />
+      <rect x="13" y="15" width="18" height="11" fill="#f6f1e4" />
+      {[0, 1, 2, 3].flatMap((c) => [0, 1, 2].map((r) => ((c + r) % 2 === 0 ? <rect key={`${c}${r}`} x={13 + c * 4.5} y={15 + r * 3.667} width="4.500" height="3.667" fill={O} /> : null)))}
+      <rect x="13" y="15" width="18" height="11" fill="none" stroke={O} strokeWidth="1" />
+    </AppBase>
+  ),
   // fallback if a project has no meta yet
   generic: (
     <AppBase>

@@ -16,6 +16,7 @@ export type IconKind =
   | 'shop'
   | 'image'
   | 'projex'
+  | 'f1'
   | 'generic'
   | 'ghost'
 
@@ -95,6 +96,15 @@ export const projectMeta: Record<string, ProjectMeta> = {
     type: 'web app',
     line: 'tasks, progress and teammates, all on one board.',
     nums: [],
+  },
+  'F1 Fantasy Optimizer': {
+    icon: 'f1',
+    type: 'ml tool',
+    line: 'predicts f1 fantasy points, then spends the budget. the season average is annoyingly hard to beat.',
+    nums: [
+      { v: '68', l: 'weekends backtested' },
+      { v: '5+2', l: 'drivers + constructors picked' },
+    ],
   },
 }
 

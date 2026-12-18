@@ -82,7 +82,7 @@ const items: Item[] = [
   ...projects.map((p) => ({
     use: { kind: 'project' as const, name: p.title },
     text: (p.stack.join(' · ') + ' \n ' + p.desc).toLowerCase(),
-    link: p.link.toLowerCase(),
+    link: (p.link || '').toLowerCase(),
   })),
   ...experience.map((j) => ({
     use: { kind: 'job' as const, name: `${companyShort(j.company)} (${/intern/i.test(j.role) ? 'intern' : 'work'})` },

@@ -29,7 +29,8 @@ export type Project = {
   title: string
   desc: string
   stack: string[]
-  link: string
+  /** repo URL; optional so a project can be listed before its link is added (no button is shown without it) */
+  link?: string
 }
 
 export const projects: Project[] = [
@@ -95,6 +96,12 @@ export const projects: Project[] = [
     desc: 'Project management and tracking platform to organize tasks, monitor progress, and improve team collaboration with real-time updates.',
     stack: ['React', 'Firebase'],
     link: 'https://github.com/Abhi03057/ProjeX',
+  },
+  {
+    num: '10',
+    title: 'F1 Fantasy Optimizer',
+    desc: 'Unofficial toolkit that predicts F1 Fantasy points for every driver and constructor, then picks the best lineup under the budget cap. Collects historical results from Jolpica-F1 and FastF1, scores them with the 2026 F1 Fantasy rules, builds leakage-safe features, and trains LightGBM and ridge models that are checked against simple baselines with a walk-forward backtest over 68 race weekends. A PuLP/CBC optimiser chooses 5 drivers and 2 constructors, with the x2 Boost driver, from the predictions and user-supplied prices. Includes a live pipeline for upcoming weekends and a Streamlit app with a synthetic demo mode. Honest result: the models beat the baselines only modestly for drivers, and the lineups did not beat a simple season-average baseline.',
+    stack: ['Python', 'LightGBM', 'PuLP (CBC)', 'Streamlit', 'FastF1', 'Jolpica-F1 API'],
   },
 ]
 
