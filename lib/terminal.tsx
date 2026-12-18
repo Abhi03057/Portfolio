@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import s from '@/components/Terminal.module.css'
+import { prefillMail } from './mailDraft'
 import { certs, contact, experience, plain, profile, projects, skillGroups } from './data'
 import { kadakReact, unlock } from './os'
 
@@ -274,7 +275,7 @@ const PUBLIC: Command[] = [
             </div>
           ))}
           <div className={s.gap}>
-            <Dim>or use the form at the bottom of the page.</Dim>
+            <Dim>or write to me in mail.app at the bottom of the page.</Dim>
           </div>
         </div>
       )
@@ -388,9 +389,10 @@ const HIDDEN: Command[] = [
           <div>
             excellent taste. drafting your offer letter... <Dim>(salary field left blank, for you to fill generously)</Dim>
             <br />
-            opening the contact form.
+            opening mail.app, subject pre-filled.
           </div>
         )
+        prefillMail('hire this man')
         ctx.later(900, scrollToContact)
       } else {
         ctx.print(

@@ -1,90 +1,251 @@
-.wrap {
-  display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
-  gap: 5rem;
-  align-items: start;
+/* ─────────────────────────────────────────────
+   mail.app — a compose window.
+   Layout follows the form's own width (container queries), so the page window,
+   the pop-out and a phone all work; every flex child has min-width:0 so nothing
+   can push the window wider than the screen.
+   ───────────────────────────────────────────── */
+
+.fm {
+  container-type: inline-size;
+  container-name: mail;
+  border: 1px solid var(--panel-2);
+  background: rgba(11, 11, 12, 0.55);
+  font-family: var(--font-ui);
+  color: var(--ink);
+  min-width: 0;
+}
+.dim { color: var(--ink-dim); }
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
-.left {}
-
-.heading {
-  font-size: 1.4rem;
-  font-weight: 700;
-  margin-bottom: 1rem;
-  color: var(--text);
-}
-
-.sub {
-  font-size: 0.85rem;
-  color: var(--muted);
-  line-height: 2;
-  margin-bottom: 2rem;
-}
-
-.links {
-  display: flex;
-  flex-direction: column;
-  gap: 0.8rem;
-}
-
-.link {
+/* ── title row ── */
+.bar {
   display: flex;
   align-items: center;
-  gap: 0.8rem;
-  font-family: var(--font-ui);
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.4rem 0.9rem;
+  padding: 0.5rem 0.8rem;
+  background: var(--panel);
+  border-bottom: 1px solid var(--panel-2);
   font-size: 0.68rem;
-  color: var(--muted);
-  transition: color 0.2s;
-  text-decoration: none;
 }
-.link:hover { color: var(--accent); }
-
-.arrow { color: var(--accent); }
-
-/* FORM */
-.form {
-  display: flex;
-  flex-direction: column;
-  gap: 1rem;
+.where { display: inline-flex; align-items: center; gap: 0.45rem; min-width: 0; }
+.where b { font-weight: 700; }
+.note {
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  line-height: 1;
+  color: var(--amber);
+  transform: rotate(-1.5deg);
+  white-space: nowrap;
 }
 
+/* ── header fields (to / from / subject) ── */
+.fields { display: flex; flex-direction: column; }
 .row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1rem;
-}
-
-.group {
   display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0 0.8rem;
+  min-height: 2.6rem;
+  border-bottom: 1px solid var(--panel-2);
+  border-left: 3px solid transparent;
+  transition: border-color 0.15s, background 0.15s;
+}
+.row:focus-within { border-left-color: var(--amber); background: rgba(255, 176, 0, 0.05); }
+.lab {
+  flex: none;
+  width: 4.6rem;
+  font-size: 0.64rem;
+  letter-spacing: 1px;
+  color: var(--ink-dim);
+}
+.in {
+  flex: 1;
+  min-width: 0;
+  padding: 0.6rem 0;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.76rem;
+}
+.in::placeholder,
+.body::placeholder { color: rgba(163, 155, 134, 0.6); }
+.ro { color: var(--ink); font-weight: 700; flex: none; width: 6.2rem; cursor: default; }
+.addr {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.64rem;
+  color: var(--ink-dim);
+}
+.bad { border-left-color: var(--red); background: rgba(209, 48, 31, 0.07); }
+.bad:focus-within { border-left-color: var(--red); background: rgba(209, 48, 31, 0.09); }
+.err {
+  margin: 0;
+  padding: 0.35rem 0.8rem 0.4rem 1.2rem;
+  font-size: 0.64rem;
+  line-height: 1.5;
+  color: #ff8a78;
+  background: rgba(209, 48, 31, 0.07);
+  border-bottom: 1px solid var(--panel-2);
 }
 
-.label {
-  font-family: var(--font-ui);
+/* subject presets */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.55rem 0.8rem;
+  border-bottom: 1px solid var(--panel-2);
+}
+.chip {
+  padding: 0.22rem 0.7rem;
+  background: transparent;
+  border: 1px solid var(--panel-2);
+  color: var(--ink-dim);
+  font: inherit;
+  font-size: 0.62rem;
+  cursor: pointer;
+  transition: color 0.15s, border-color 0.15s, background 0.15s;
+}
+.chip:hover { color: var(--ink); border-color: var(--ink-dim); }
+.chip[aria-pressed='true'] { background: var(--amber); border-color: var(--amber); color: var(--bg); }
+.chip:focus-visible,
+.ghost:focus-visible,
+.send:focus-visible,
+.file:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+
+/* body */
+.bodyBox { border-left: 3px solid transparent; transition: border-color 0.15s; }
+.bodyBox:focus-within { border-left-color: var(--amber); }
+.bodyBox.bad { border-left-color: var(--red); background: rgba(209, 48, 31, 0.07); }
+.body {
+  display: block;
+  width: 100%;
+  min-height: 9.5rem;
+  padding: 0.8rem 0.8rem 0.8rem 0.8rem;
+  background: transparent;
+  border: 0;
+  outline: 0;
+  resize: vertical;
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.78rem;
+  line-height: 1.8;
+}
+
+/* ── attachments ── */
+.attach { padding: 0.7rem 0.8rem 0.8rem; border-top: 1px solid var(--panel-2); background: rgba(27, 24, 16, 0.5); }
+.attachHead {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 0.55rem;
   font-size: 0.56rem;
-  color: var(--accent);
   letter-spacing: 3px;
   text-transform: uppercase;
+  color: var(--amber);
+}
+.files { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.files li { min-width: 0; }
+.file {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  max-width: 100%;
+  padding: 0.4rem 0.7rem 0.4rem 0.5rem;
+  background: var(--panel);
+  border: 1px solid var(--panel-2);
+  border-left: 3px solid var(--amber);
+  color: var(--ink);
+  text-decoration: none;
+  transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+}
+.file:hover,
+.file:focus-visible { transform: translateY(-2px); border-color: var(--amber); box-shadow: 0 4px 0 rgba(0, 0, 0, 0.4); }
+.fileIco { flex: none; display: inline-flex; color: var(--amber); }
+.fileTxt { display: flex; flex-direction: column; min-width: 0; gap: 0.1rem; }
+.fileTxt b { font-size: 0.7rem; font-weight: 700; }
+.fileTxt i {
+  font-style: normal;
+  font-size: 0.56rem;
+  color: var(--ink-dim);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.input {
-  background: rgba(13, 9, 8, 0.9);
-  border: 1px solid var(--border);
-  color: var(--text);
-  padding: 0.8rem 1rem;
-  font-family: var(--font-ui);
-  font-size: 0.85rem;
-  outline: none;
-  transition: border-color 0.2s;
-  width: 100%;
-  resize: none;
+/* ── footer: status + buttons ── */
+.foot {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+  padding: 0.7rem 0.8rem;
+  background: var(--panel);
+  border-top: 1px solid var(--panel-2);
 }
-.input:focus { border-color: rgba(255, 106, 0, 0.5); }
-.input::placeholder { color: var(--muted); font-size: 0.78rem; }
+.state { flex: 1 1 14rem; min-width: 0; font-size: 0.66rem; line-height: 1.6; }
+.state:empty { display: none; }
+.good { color: var(--green); }
+.fail {
+  flex: 1 1 100%;
+  order: 3;
+  margin: 0;
+  padding: 0.5rem 0.7rem;
+  font-size: 0.68rem;
+  line-height: 1.6;
+  color: #ffb3a6;
+  background: rgba(209, 48, 31, 0.12);
+  border: 1px solid var(--red);
+  overflow-wrap: anywhere;
+}
+.fail a { color: var(--amber); }
+.btns { display: flex; gap: 0.5rem; margin-left: auto; }
+.ghost,
+.send {
+  padding: 0.45rem 1rem;
+  font: inherit;
+  font-size: 0.68rem;
+  letter-spacing: 1px;
+  border: 1px solid var(--amber);
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s, opacity 0.15s;
+}
+.ghost { background: transparent; color: var(--amber); }
+.ghost:hover { background: rgba(255, 176, 0, 0.14); }
+.send { background: var(--amber); color: var(--bg); font-weight: 700; }
+.send:hover:not(:disabled) { background: transparent; color: var(--amber); }
+.send:disabled { opacity: 0.55; cursor: progress; }
 
-/* mobile: single column (this section had no breakpoint, which stretched the whole page) */
+/* narrow form (phone / small pop-out): labels stack above their field */
+@container mail (max-width: 520px) {
+  .row { flex-wrap: wrap; gap: 0; padding-top: 0.45rem; padding-bottom: 0.15rem; }
+  .lab { width: 100%; }
+  /* a flex-basis of 0 would let the input squeeze onto the label's line at zero width */
+  .row .in { flex: 1 1 100%; }
+  .row .ro { width: auto; flex: none; }
+  .addr { flex: 1 1 8rem; }
+  .btns { width: 100%; }
+  .btns > * { flex: 1; }
+  .note { white-space: normal; }
+}
+
 @media (max-width: 767px) {
-  .wrap { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
-  .row { grid-template-columns: minmax(0, 1fr); }
+  .file { padding-right: 0.6rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .file, .row { transition: none; }
 }
