@@ -15,11 +15,11 @@ import Contact from './Contact'
 import Terminal from './Terminal'
 
 /* what each window shows (a fresh instance; the page keeps its own) */
-const CONTENT: Record<WindowApp, () => ReactNode> = {
+const CONTENT: Record<WindowApp, (w: PopWin) => ReactNode> = {
   terminal: () => <Terminal chrome={false} />,
   about: () => <About />,
   career: () => <Experience />,
-  projects: () => <Projects />,
+  projects: (w) => <Projects key={w.arg || ''} popped initial={w.arg} />,
   skills: () => <Skills />,
   trophies: () => <Certificates />,
   mail: () => <Contact />,
@@ -89,7 +89,7 @@ function PopWindow({ win, isFront, mobile }: { win: PopWin; isFront: boolean; mo
           ✕ close
         </button>
       </div>
-      <div className={styles.body}>{CONTENT[win.app]()}</div>
+      <div className={styles.body}>{CONTENT[win.app](win)}</div>
     </div>
   )
 }

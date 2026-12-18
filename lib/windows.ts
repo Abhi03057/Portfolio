@@ -7,7 +7,8 @@ import { unlock, useOS } from './os'
    where they are, and who is in front.
    ───────────────────────────────────────────── */
 
-export type PopWin = { app: WindowApp; x: number; y: number; z: number }
+/** `arg` lets a section open a pop-out already showing something (e.g. a project's detail view) */
+export type PopWin = { app: WindowApp; x: number; y: number; z: number; arg?: string }
 type WState = { wins: PopWin[]; focused: WindowApp | null }
 
 const INITIAL: WState = { wins: [], focused: null }
@@ -33,8 +34,9 @@ export function useWindows(): WState {
 
 export const POP_WIDTH = 680
 
-export function openWin(app: WindowApp) {
+export function openWin(app: WindowApp, arg?: string) {
   if (state.wins.some((w) => w.app === app)) {
+    if (arg !== undefined) set({ wins: state.wins.map((w) => (w.app === app ? { ...w, arg } : w)) })
     focusWin(app)
     return
   }
@@ -45,7 +47,7 @@ export function openWin(app: WindowApp) {
   const el = document.activeElement
   returnTo[app] = el instanceof HTMLElement ? el : null
   zTop += 1
-  const wins = state.wins.concat({ app, x, y, z: zTop })
+  const wins = state.wins.concat({ app, x, y, z: zTop, arg })
   set({ wins, focused: app })
   if (wins.length >= 4) unlock('multitask')
 }
