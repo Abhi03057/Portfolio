@@ -113,6 +113,16 @@ export const skillGroups: SkillGroup[] = [
   { cat: 'Tools & Platforms', skills: ['Git', 'GitHub', 'Clerk OAuth', 'Web Speech API'] },
 ]
 
+/**
+ * "used in" override for skills that no project or job mentions (the skills window normally computes this).
+ * only used when nothing matches; a skill that isn't matched and isn't listed here gets the playful fallback.
+ */
+export const usedIn: Record<string, string> = {
+  C: 'coursework · DSA / competitive programming',
+  'C++': 'coursework · DSA / competitive programming',
+  Java: 'coursework · DSA / competitive programming',
+}
+
 /* ── experience ── */
 export type Job = {
   role: string

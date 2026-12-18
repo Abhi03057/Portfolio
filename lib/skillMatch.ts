@@ -1,4 +1,4 @@
-import { experience, plain, projects, skillGroups } from './data'
+import { experience, plain, projects, skillGroups, usedIn } from './data'
 
 /* ─────────────────────────────────────────────
    skills inventory logic. the skills themselves come ONLY from lib/data.ts (skillGroups).
@@ -17,6 +17,8 @@ export type SkillInfo = {
   order: number // position in data.ts, used as a stable tiebreak
   uses: Use[] // everything it was found in, in data.ts order
   projectTitles: string[]
+  /** the usedIn override from data.ts; only set when nothing matched (so it never competes with a computed match) */
+  note: string | null
   /** how many projects/jobs name it directly (links don't count); drives the "main" star */
   strong: number
   main: boolean
@@ -126,6 +128,7 @@ skillGroups.forEach((g, catIndex) =>
       order: all.length,
       uses: m.uses,
       projectTitles: m.uses.filter((u) => u.kind === 'project').map((u) => u.name),
+      note: m.uses.length === 0 && usedIn[name] ? usedIn[name] : null,
       strong: m.strong,
       main: false,
     })
@@ -144,5 +147,5 @@ export const SHELVES = skillGroups.map((g, i) => ({
   items: all.filter((s) => s.catIndex === i),
 }))
 
-/** the playful line for skills with no match in any project or job */
+/** the playful fallback for skills with no match in any project or job and no usedIn override in data.ts */
 export const UNUSED_LINE = 'learned it, waiting for an excuse to use it'

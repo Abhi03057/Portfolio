@@ -137,7 +137,7 @@ export default function Skills() {
           <div className={styles.sel} role="status">
             <span className={styles.selName}>▸ {selected.short}</span>
             {selected.uses.length === 0 ? (
-              <span className={styles.selTxt}>{UNUSED_LINE}.</span>
+              <span className={styles.selTxt}>{selected.note ? `used in ${selected.note}` : `${UNUSED_LINE}.`}</span>
             ) : (
               <span className={styles.selTxt}>
                 used in {selected.uses.map((u) => u.name).join(', ')}
@@ -196,7 +196,7 @@ export default function Skills() {
                       <span role="tooltip" id={tipId} className={styles.tip}>
                         <b className={styles.tipName}>{s.name}{s.main ? ' ★ main' : ''}</b>
                         {s.uses.length === 0 ? (
-                          <span className={styles.tipTxt}>{UNUSED_LINE}</span>
+                          <span className={styles.tipTxt}>{s.note ? `used in: ${s.note}` : UNUSED_LINE}</span>
                         ) : (
                           <span className={styles.tipTxt}>used in: {s.uses.map((u) => u.name).join(', ')}</span>
                         )}
