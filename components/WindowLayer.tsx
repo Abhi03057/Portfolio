@@ -21,7 +21,7 @@ const CONTENT: Record<WindowApp, (w: PopWin) => ReactNode> = {
   career: () => <Experience />,
   projects: (w) => <Projects key={w.arg || ''} popped initial={w.arg} />,
   skills: () => <Skills />,
-  trophies: () => <Certificates />,
+  trophies: (w) => <Certificates key={w.arg || ''} popped initial={w.arg} />,
   mail: () => <Contact />,
 }
 

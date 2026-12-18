@@ -159,7 +159,8 @@ export const experience: Job[] = [
 ]
 
 /* ── certificates ── */
-export type Cert = { icon: string; issuer: string; title: string; sub: string; link: string }
+/** `date` and `skills` are optional: the trophies window shows them only on certificates that have them */
+export type Cert = { icon: string; issuer: string; title: string; sub: string; link: string; date?: string; skills?: string[] }
 
 export const certs: Cert[] = [
   {
