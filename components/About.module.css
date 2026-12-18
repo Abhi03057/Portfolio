@@ -1,74 +1,314 @@
-.grid {
+/* ─────────────────────────────────────────────
+   about.txt — a page of a text file in a notebook.
+   dark ruled paper, red margin line, a line-number gutter, a taped-on photo.
+   every row is a multiple of --lh tall, so text always sits on a ruled line.
+   layout follows the page's own width (container queries):
+     >= 860px  text + side column     520–860px  photo/badges above the text     < 520px  stacked & compact
+   ───────────────────────────────────────────── */
+
+.fm {
+  --lh: 1.875rem;
+  --gut: 3.2rem;
+  --rail: 0rem;
+  --bs: 5.6rem;
+  container-type: inline-size;
+  container-name: pg;
+  border: 1px solid var(--panel-2);
+  background: #15120b;
+}
+
+.sheet {
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
-  gap: 5rem;
-  align-items: start;
-}
-
-.body p {
-  font-size: 0.87rem;
-  color: var(--muted);
-  line-height: 2.1;
-  margin-bottom: 1rem;
-}
-.body p strong { color: var(--text); font-weight: 600; }
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin-top: 1.5rem;
-}
-.chip {
-  font-family: var(--font-ui);
-  font-size: 0.56rem;
-  padding: 0.3rem 0.8rem;
-  border: 1px solid var(--border);
-  color: var(--muted);
-  letter-spacing: 1px;
-}
-
-.statsGrid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 0.8rem;
-}
-.stat {
-  background: rgba(13, 9, 8, 0.85);
-  border: 1px solid var(--border);
-  padding: 1.4rem 1.2rem;
-  position: relative;
+  grid-template-columns: minmax(0, 1fr);
   overflow: hidden;
-  transition: border-color 0.2s;
+  overflow: clip;
 }
-.stat:hover { border-color: rgba(255, 106, 0, 0.3); }
 
-.bar {
+/* ruled paper: faint lines every --lh, anchored to each block's own top */
+.main,
+.aside {
+  background-color: #15120b;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent calc(var(--lh) - 1px),
+    rgba(242, 236, 223, 0.065) calc(var(--lh) - 1px),
+    rgba(242, 236, 223, 0.065) var(--lh)
+  );
+}
+
+/* ── the text, with its gutter and red margin line ── */
+.main {
+  position: relative;
+  min-width: 0;
+}
+.main::before {
+  /* gutter shade + the red margin line */
+  content: '';
   position: absolute;
-  top: 0; left: 0;
-  width: 2px; height: 100%;
-  background: linear-gradient(to bottom, var(--accent), transparent);
+  inset: 0 auto 0 0;
+  width: var(--gut);
+  background: rgba(0, 0, 0, 0.2);
+  border-right: 2px solid rgba(209, 48, 31, 0.7);
+  pointer-events: none;
 }
-.bar.red  { background: linear-gradient(to bottom, var(--accent2), transparent); }
-.bar.gold { background: linear-gradient(to bottom, var(--accent3), transparent); }
 
-.num {
-  font-family: var(--font-ui);
-  font-size: 2.2rem;
-  font-weight: 700;
-  color: var(--accent);
-  line-height: 1;
-  display: block;
+.row {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--gut) minmax(0, 1fr);
+  min-height: var(--lh);
 }
-.num.red  { color: var(--accent2); }
-.num.gold { color: var(--accent3); }
-
-.lbl {
+.ln {
+  padding-right: 0.8rem;
+  text-align: right;
   font-family: var(--font-ui);
-  font-size: 0.53rem;
+  font-size: 0.6rem;
+  line-height: var(--lh);
+  color: rgba(163, 155, 134, 0.55);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.text {
+  position: relative;
+  min-width: 0;
+  padding: 0 var(--rail) 0 1.1rem;
+  font-family: var(--font-ui);
+  font-size: 0.86rem;
+  line-height: var(--lh);
   color: var(--muted);
-  letter-spacing: 3px;
+  overflow-wrap: anywhere;
+}
+.text strong { color: var(--ink); font-weight: 600; }
+
+.head .text { color: var(--amber); font-weight: 700; }
+
+/* key = value lines: a wrapped value hangs under the value, like an editor's soft-wrap indent */
+.kv .text { padding-left: calc(1.1rem + 10ch); text-indent: -10ch; }
+/* text-indent is inherited: undo it inside the boxes so only the line itself hangs */
+.kv .k,
+.kv .tag { text-indent: 0; }
+
+.k { display: inline-block; min-width: 7ch; color: var(--ink-dim); }
+.eq { margin: 0 1ch; color: rgba(163, 155, 134, 0.6); }
+.v { color: var(--ink); }
+
+/* ── interest tags, like the tags line at the bottom of a note ── */
+.tags { display: inline; margin: 0; padding: 0; list-style: none; }
+.tag {
+  display: inline-flex;
+  align-items: center;
+  vertical-align: top;
+  height: calc(var(--lh) - 8px);
+  margin: 4px 6px 4px 0;
+  padding: 0 0.65rem 0 0.5rem;
+  border: 1px solid rgba(255, 176, 0, 0.45);
+  border-radius: 3px 10px 10px 3px;
+  background: rgba(255, 176, 0, 0.08);
+  color: var(--amber);
+  font-size: 0.62rem;
+  letter-spacing: 0.5px;
+  line-height: 1;
+}
+.tag::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  margin-right: 0.45rem;
+  border-radius: 50%;
+  border: 1px solid var(--amber);
+  background: #15120b;
+}
+
+/* ── handwritten margin notes ── */
+.note {
+  position: absolute;
+  right: 0.3rem;
+  bottom: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  height: var(--lh);
+  font-family: var(--font-hand);
+  font-size: 1.3rem;
+  line-height: 1;
+  color: var(--amber);
+  white-space: nowrap;
+  text-indent: 0;
+  transform: rotate(-2deg);
+  pointer-events: none;
+  user-select: none;
+}
+.arrow { flex: none; }
+
+/* ── the taped-on photo + stickers ── */
+.aside {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6rem;
+  padding: 1.7rem 1rem 1.5rem;
+  border-bottom: 1px dashed rgba(242, 236, 223, 0.1);
+}
+
+.photo {
+  position: relative;
+  margin: 0;
+  width: min(100%, 11rem);
+  padding: 0.5rem 0.5rem 0.2rem;
+  background: var(--paper);
+  transform: rotate(-3deg);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.55), 2px 3px 0 rgba(0, 0, 0, 0.3);
+}
+.img { display: block; width: 100%; height: auto; filter: saturate(0.95) contrast(1.03); }
+.cap {
+  padding: 0.3rem 0.2rem 0.35rem;
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  line-height: 1.1;
+  text-align: center;
+  color: #2a2418;
+}
+.tape {
+  position: absolute;
+  top: -0.65rem;
+  width: 4.2rem;
+  height: 1.4rem;
+  background: rgba(240, 226, 170, 0.62);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  clip-path: polygon(0 0, 100% 0, 97% 25%, 100% 50%, 97% 75%, 100% 100%, 0 100%, 3% 75%, 0 50%, 3% 25%);
+}
+.tapeL { left: -1.05rem; transform: rotate(-38deg); }
+.tapeR { right: -1.05rem; transform: rotate(36deg); }
+
+.badges {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, auto);
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+.badge {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  width: var(--bs);
+  height: var(--bs);
+  font-family: var(--font-ui);
+  user-select: none;
+}
+.bn { font-size: calc(var(--bs) * 0.27); font-weight: 800; line-height: 1; }
+.bl {
+  margin-top: 0.25rem;
+  font-size: 0.46rem;
+  letter-spacing: 1px;
   text-transform: uppercase;
-  margin-top: 0.4rem;
-  display: block;
+}
+/* gold round sticker */
+.b0 {
+  border-radius: 50%;
+  background: var(--amber);
+  color: #0b0b0c;
+  outline: 2px dashed rgba(11, 11, 12, 0.5);
+  outline-offset: -6px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+  transform: rotate(-9deg);
+}
+/* red rubber stamp */
+.b1 {
+  height: calc(var(--bs) * 0.74);
+  width: calc(var(--bs) * 1.06);
+  border: 3px solid #e0503f;
+  color: #e0503f;
+  outline: 1.5px solid #e0503f;
+  outline-offset: 3px;
+  opacity: 0.92;
+  transform: rotate(6deg);
+}
+/* blue sticker */
+.b2 {
+  width: calc(var(--bs) * 1.06);
+  height: calc(var(--bs) * 0.74);
+  border-radius: 10px;
+  background: #2f55c8;
+  color: var(--paper);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+  transform: rotate(-4deg);
+}
+/* green stamp */
+.b3 {
+  border-radius: 50%;
+  border: 3px double #39d353;
+  color: #39d353;
+  transform: rotate(7deg);
+}
+
+/* ── editor status bar ── */
+.status {
+  margin: 0;
+  padding: 0.5rem 0.9rem;
+  background: #0f0d08;
+  border-top: 1px solid var(--panel-2);
+  font-family: var(--font-ui);
+  font-size: 0.6rem;
+  line-height: 1.7;
+  letter-spacing: 0.4px;
+  color: var(--ink-dim);
+  overflow-wrap: anywhere;
+}
+
+/* ───── < 520px: stacked, compact ───── */
+@container pg (max-width: 519px) {
+  .sheet { --bs: 3.7rem; --gut: 2.5rem; }
+  .text { font-size: 0.8rem; padding-left: 0.8rem; }
+  .kv .text { padding-left: calc(0.8rem + 10ch); }
+  .ln { padding-right: 0.55rem; font-size: 0.56rem; }
+  .photo { width: min(100%, 9.5rem); }
+  .badges { gap: 0.55rem; }
+  .bl { font-size: 0.4rem; letter-spacing: 0.5px; margin-top: 0.15rem; }
+  .b1, .b2 { width: calc(var(--bs) * 1.2); }
+  .b1 { border-width: 2px; outline-offset: 2px; }
+  .b3 { border-width: 3px; }
+}
+
+/* margin notes drop onto their own line when there is no side margin */
+@container pg (max-width: 859px) {
+  .aside { order: -1; }
+  .note {
+    position: static;
+    display: flex;
+    margin-top: 0;
+    transform: rotate(-1.5deg);
+    transform-origin: left center;
+    font-size: 1.2rem;
+  }
+  .arrow { transform: rotate(38deg) translate(1px, 2px); }
+}
+
+/* ───── 520–860px: photo and stickers sit side by side above the text ───── */
+@container pg (min-width: 520px) and (max-width: 859px) {
+  .aside { flex-direction: row; justify-content: center; gap: 2rem; padding: 1.8rem 1.2rem 1.5rem; }
+  .photo { width: 10rem; flex: none; }
+  .badges { grid-template-columns: repeat(2, auto); gap: 1rem 0.8rem; }
+}
+
+/* ───── >= 860px: text on the left, photo + stickers in the right-hand column ───── */
+@container pg (min-width: 860px) {
+  .sheet { --rail: 10.5rem; grid-template-columns: minmax(0, 1fr) 15.5rem; }
+  .aside {
+    align-items: center;
+    justify-content: flex-start;
+    gap: 1.7rem;
+    padding: 1.6rem 1.2rem 1.5rem;
+    border-bottom: none;
+    border-left: 1px dashed rgba(242, 236, 223, 0.12);
+  }
+  .photo { width: 100%; max-width: 13rem; }
+  .badges { grid-template-columns: repeat(2, auto); gap: 1.1rem 0.7rem; }
 }
