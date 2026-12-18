@@ -171,6 +171,39 @@
 .btnFill:hover,
 .btnFill:focus-visible { background: transparent; color: var(--amber); }
 
+/* ── a skill picked in the skills window: projects that use it glow, the rest fade back ── */
+.hit {
+  border-color: var(--amber);
+  box-shadow: 0 0 0 1px rgba(255, 176, 0, 0.35), 0 0 20px rgba(255, 176, 0, 0.18), 4px 4px 0 rgba(0, 0, 0, 0.45);
+}
+.dimmed { opacity: 0.35; }
+.dimmed:hover,
+.dimmed:has(.open:focus-visible) { opacity: 0.85; }
+.hlChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex: none;
+  padding: 0.22rem 0.65rem;
+  background: rgba(255, 176, 0, 0.14);
+  border: 1px solid var(--amber);
+  color: var(--amber);
+  font: inherit;
+  font-size: 0.62rem;
+  cursor: pointer;
+}
+.hlChip:hover,
+.hlChip:focus-visible { background: var(--amber); color: var(--bg); outline: none; }
+.hlChip:focus-visible { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink); }
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* ── list view: one row per project ── */
 .list .card {
   display: grid;

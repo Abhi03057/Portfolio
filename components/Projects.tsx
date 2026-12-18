@@ -7,6 +7,7 @@ import { BEST_PROJECT, metaFor, splitDesc } from '@/lib/projectMeta'
 import { playSound } from '@/lib/os'
 import { closeWin, openWin } from '@/lib/windows'
 import { useIsMobile } from '@/lib/useMedia'
+import { setSkillFocus, useSkillFocus } from '@/lib/skillFocus'
 
 type View = 'grid' | 'list'
 
@@ -35,6 +36,7 @@ export default function Projects({ initial, popped }: { initial?: string; popped
   const [view, setView] = useState<View>('grid')
   const [open, setOpen] = useState<string | null>(initial || null)
   const mobile = useIsMobile()
+  const focus = useSkillFocus() // a skill picked in the skills window lights up the projects that use it
 
   const rootRef = useRef<HTMLDivElement>(null)
   const backRef = useRef<HTMLButtonElement>(null)
@@ -102,6 +104,12 @@ export default function Projects({ initial, popped }: { initial?: string; popped
                 <span className={styles.dim}>— {projects.length} items</span>
               </span>
               <span className={styles.path} aria-hidden="true">{ROOT}</span>
+              {focus && (
+                <button type="button" className={styles.hlChip} onClick={() => setSkillFocus(null)} title="clear highlight">
+                  uses: {focus.skill.replace(/\s*\(.*\)\s*$/, '')} <span aria-hidden="true">✕</span>
+                  <span className={styles.srOnly}> — clear highlight</span>
+                </button>
+              )}
               <div className={styles.toggle} role="group" aria-label="view">
                 <button
                   type="button"
@@ -143,7 +151,11 @@ export default function Projects({ initial, popped }: { initial?: string; popped
                         </svg>
                       </span>
                     )}
-                    <article className={styles.card}>
+                    <article
+                      className={`${styles.card} ${
+                        focus ? (focus.projects.indexOf(p.title) >= 0 ? styles.hit : styles.dimmed) : ''
+                      }`}
+                    >
                       <div className={styles.icon}><ProjectIcon kind={m.icon} size={46} /></div>
                       <div className={styles.cardHead}>
                         <h3 className={styles.name}>
