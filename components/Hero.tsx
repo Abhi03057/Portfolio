@@ -6,6 +6,7 @@ import Counter from './Counter'
 import DesktopIcons from './DesktopIcons'
 import StickyNote from './StickyNote'
 import Mascot from './Mascot'
+import Tagline from './Tagline'
 import { useOS } from '@/lib/os'
 import { stats } from '@/lib/data'
 
@@ -43,13 +44,17 @@ export default function Hero() {
             </span>
           </h1>
 
-          <p className={`${styles.bio} ${styles.r}`} style={step(2)}>
+          <div className={styles.r} style={step(2)}>
+            <Tagline />
+          </div>
+
+          <p className={`${styles.bio} ${styles.r}`} style={step(3)}>
             cse (ai &amp; ml) student at srmist, building{' '}
             <span className={styles.squig}>full-stack and ai-powered apps</span>, from react–firebase
             platforms to multimodal deep-learning systems that combine nlp and computer vision.
           </p>
 
-          <ul className={`${styles.stats} ${styles.r}`} style={step(3)}>
+          <ul className={`${styles.stats} ${styles.r}`} style={step(4)}>
             {stats.map((s) => (
               <li key={s.key} className={styles.stat}>
                 <b className={styles.num}>
@@ -60,7 +65,7 @@ export default function Hero() {
             ))}
           </ul>
 
-          <div className={`${styles.actions} ${styles.r}`} style={step(4)}>
+          <div className={`${styles.actions} ${styles.r}`} style={step(5)}>
             <a href="#projects" className="btn-fire">view my work</a>
             <a href="#contact" className="btn-ghost">get in touch</a>
             <span className={styles.status}>

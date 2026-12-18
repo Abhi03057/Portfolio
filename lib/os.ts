@@ -17,6 +17,7 @@ export type SecretId =
   | 'rmrf'
   | 'hire'
   | 'multitask'
+  | 'captain'
 
 export const SECRETS: Record<SecretId, { title: string; msg: string }> = {
   mystery: { title: 'curiosity killed the cat', msg: 'the cat is fine. the file was empty.' },
@@ -29,6 +30,7 @@ export const SECRETS: Record<SecretId, { title: string; msg: string }> = {
   rmrf: { title: 'brave (and wrong)', msg: 'you tried to delete everything. nothing was load-bearing.' },
   hire: { title: 'best decision today', msg: 'you typed the hire command. the contact form is open.' },
   multitask: { title: 'multitasking king', msg: '4 windows open at once. your cpu is fine. it is not a real cpu.' },
+  captain: { title: 'captain of deploys', msg: 'you honked at the ship three times. it shipped anyway.' },
 }
 export const SECRETS_TOTAL = Object.keys(SECRETS).length
 
@@ -142,7 +144,7 @@ export function unlock(id: SecretId): boolean {
 }
 
 /* ── sound: a few synthesized blips, nothing downloaded ── */
-type SoundKind = 'click' | 'toggle' | 'pop' | 'unlock' | 'key'
+type SoundKind = 'click' | 'toggle' | 'pop' | 'unlock' | 'key' | 'horn' | 'ding'
 let audioCtx: AudioContext | null = null
 
 function blip(freq: number, at: number, dur: number, type: OscillatorType, gain = 0.05) {
@@ -185,6 +187,14 @@ export function playSound(kind: SoundKind) {
       case 'pop':
         blip(320, 0, 0.05, 'triangle', 0.08)
         blip(540, 0.04, 0.08, 'triangle', 0.08)
+        break
+      case 'horn': // soft two-note ship horn
+        blip(196, 0, 0.2, 'triangle', 0.05)
+        blip(247, 0.17, 0.32, 'triangle', 0.05)
+        break
+      case 'ding': // soft lightbulb ding
+        blip(1319, 0, 0.28, 'sine', 0.05)
+        blip(1760, 0.09, 0.34, 'sine', 0.03)
         break
       case 'unlock':
         blip(523, 0, 0.1, 'square')
