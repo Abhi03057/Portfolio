@@ -13,11 +13,13 @@ export const profile = {
   years: '2023 – 2027',
   cgpa: 9.09,
   role: 'Full-Stack Developer · AI & ML Enthusiast',
+  /** the one-line pitch. the hero animates the words "ship" and "think" (components/Tagline.tsx) */
+  tagline: 'I build full-stack products that actually ship, and AI systems that actually think.',
   resume: '/AbhyudaySinghPanwarResume.pdf',
   chips: ['AI & ML', 'Full-Stack', 'Open Source', 'Deep Learning', 'Hackathons'],
   about: [
     "Hey — I'm **Abhyuday Singh Panwar**, a Computer Science & Engineering (AI & ML) student at **SRMIST Chennai** with a CGPA of 9.09. I'm focused on building full-stack and AI-powered applications.",
-    'I build **React–Firebase platforms** and deploy **multimodal deep-learning systems** that combine NLP and computer vision for real-world use cases.',
+    'I build **full-stack products** that actually ship, and **AI systems** that actually think.',
     'I love working across the full stack — engineering **performant frontend experiences** and building **AI-powered backend systems** that solve real problems at scale.',
     "When I'm not shipping code, I'm exploring LLM integrations, competing in hackathons, or brewing a strong cup of chai at midnight.",
   ],

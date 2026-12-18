@@ -50,8 +50,8 @@ export default function Hero() {
 
           <p className={`${styles.bio} ${styles.r}`} style={step(3)}>
             cse (ai &amp; ml) student at srmist, building{' '}
-            <span className={styles.squig}>full-stack and ai-powered apps</span>, from react–firebase
-            platforms to multimodal deep-learning systems that combine nlp and computer vision.
+            <span className={styles.squig}>full-stack and ai-powered apps</span> that real people
+            actually use. usually fuelled by chai.
           </p>
 
           <ul className={`${styles.stats} ${styles.r}`} style={step(4)}>

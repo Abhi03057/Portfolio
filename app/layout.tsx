@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import { JetBrains_Mono, Caveat, Permanent_Marker } from 'next/font/google'
 import './globals.css'
+import { profile } from '@/lib/data'
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
@@ -24,7 +25,7 @@ const permanentMarker = Permanent_Marker({
 
 export const metadata: Metadata = {
   title: 'Abhyuday Singh Panwar — Full-Stack Developer',
-  description: 'CSE (AI & ML) undergrad at SRMIST · Full-Stack & AI-Powered Applications',
+  description: `CSE (AI & ML) student at SRMIST. ${profile.tagline}`,
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
