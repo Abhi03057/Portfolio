@@ -32,7 +32,7 @@
 }
 
 .company {
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-ui);
   font-size: 0.63rem;
   color: var(--accent);
   letter-spacing: 2px;
@@ -40,12 +40,20 @@
 }
 
 .period {
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-ui);
   font-size: 0.58rem;
   color: var(--accent3);
   letter-spacing: 2px;
   border: 1px solid rgba(255, 179, 71, 0.25);
   padding: 0.25rem 0.7rem;
+}
+
+.focus {
+  margin-top: 0.8rem;
+  font-family: var(--font-ui);
+  font-size: 0.66rem;
+  font-style: italic;
+  color: var(--ink-dim);
 }
 
 .bullets {

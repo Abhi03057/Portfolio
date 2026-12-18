@@ -1,0 +1,27 @@
+.wallpaper {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    /* soft vignette */
+    radial-gradient(ellipse at 50% 45%, transparent 45%, rgba(0, 0, 0, 0.55) 100%),
+    /* warm amber glow, top right */
+    radial-gradient(circle at 82% 12%, rgba(255, 176, 0, 0.10), transparent 42%),
+    /* cool blue glow, bottom left */
+    radial-gradient(circle at 10% 90%, rgba(29, 63, 156, 0.22), transparent 45%),
+    /* faint warm panel tone in the middle */
+    radial-gradient(ellipse at 45% 50%, rgba(58, 53, 43, 0.28), transparent 60%),
+    var(--bg);
+}
+
+/* dot grid, like a graph-paper desktop */
+.wallpaper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(242, 236, 223, 0.09) 1px, transparent 1.4px);
+  background-size: 28px 28px;
+  -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
+  mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%);
+}

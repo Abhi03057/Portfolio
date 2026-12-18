@@ -1,0 +1,60 @@
+/* ── floating pop-out windows ── */
+.pop {
+  position: fixed;
+  width: min(680px, calc(100vw - 24px));
+  max-height: 78vh;
+  display: flex;
+  flex-direction: column;
+  background: #0b0b0c;
+  border: 2px solid var(--panel-2);
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.55);
+  outline: none;
+  animation: pop 0.18s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+  transform-origin: 50% 0;
+}
+.front {
+  border-color: var(--amber);
+  box-shadow: 8px 8px 0 rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 176, 0, 0.2);
+}
+
+.dragBar { cursor: grab; touch-action: none; }
+.dragBar:active { cursor: grabbing; }
+
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.body :global(.section) { padding: 1.6rem 1.4rem 2rem; }
+.body :global(.tinted) { background: transparent; backdrop-filter: none; }
+
+.closeText { display: none; }
+
+@keyframes pop {
+  from { opacity: 0; transform: scale(0.94) translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes sheet {
+  from { transform: translateY(100%); }
+  to { transform: none; }
+}
+
+/* ── phones: a full-screen sheet under the menu bar ── */
+@media (max-width: 767px) {
+  .pop {
+    left: 0 !important;
+    top: 30px !important;
+    right: 0;
+    bottom: 0;
+    width: auto;
+    max-height: none;
+    border-width: 0;
+    border-top: 2px solid var(--amber);
+    box-shadow: none;
+    animation: sheet 0.22s ease-out;
+  }
+  .dragBar { cursor: default; }
+  .closeText { display: inline-block; }
+  .body :global(.section) { padding: 1.4rem 1.1rem 6rem; }
+}

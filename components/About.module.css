@@ -20,7 +20,7 @@
   margin-top: 1.5rem;
 }
 .chip {
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-ui);
   font-size: 0.56rem;
   padding: 0.3rem 0.8rem;
   border: 1px solid var(--border);
@@ -53,7 +53,7 @@
 .bar.gold { background: linear-gradient(to bottom, var(--accent3), transparent); }
 
 .num {
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-ui);
   font-size: 2.2rem;
   font-weight: 700;
   color: var(--accent);
@@ -64,7 +64,7 @@
 .num.gold { color: var(--accent3); }
 
 .lbl {
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-ui);
   font-size: 0.53rem;
   color: var(--muted);
   letter-spacing: 3px;

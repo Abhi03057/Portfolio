@@ -11,7 +11,7 @@
 }
 
 .copy {
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-ui);
   font-size: 0.56rem;
   color: var(--muted);
   letter-spacing: 2px;
@@ -21,7 +21,7 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-ui);
   font-size: 0.56rem;
   color: var(--accent);
   letter-spacing: 2px;

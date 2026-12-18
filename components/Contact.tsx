@@ -1,8 +1,9 @@
 import styles from './Contact.module.css'
+import { contact } from '@/lib/data'
 
 export default function Contact() {
   return (
-    <section className="section tinted" id="contact">
+    <div className="section tinted">
       <div className="sec-header">
         <div className="sec-eyebrow">
           <span className="sec-num">06</span>
@@ -20,12 +21,7 @@ export default function Contact() {
             or just want to say hello — my inbox is always open.
           </p>
           <div className={styles.links}>
-            {[
-              { label: 'panwarabhyuday@gmail.com',         href: 'mailto:panwarabhyuday@gmail.com' },
-              { label: 'github.com/Abhi03057',             href: 'https://github.com/Abhi03057' },
-              { label: 'linkedin.com/in/abhyuday-panwar',  href: 'https://linkedin.com/in/abhyuday-panwar' },
-              { label: '+91 95214 34364',                  href: 'tel:+919521434364' },
-            ].map((l) => (
+            {contact.links.map((l) => (
               <a key={l.label} href={l.href} className={styles.link} target="_blank" rel="noopener noreferrer">
                 <span className={styles.arrow}>→</span>
                 {l.label}
@@ -56,6 +52,6 @@ export default function Contact() {
           <button type="submit" className="btn-fire">Send Message →</button>
         </form>
       </div>
-    </section>
+    </div>
   )
 }

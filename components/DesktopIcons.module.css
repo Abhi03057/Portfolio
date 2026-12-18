@@ -1,0 +1,65 @@
+.icons {
+  position: absolute;
+  top: 3.4rem;
+  left: 0.9rem;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+
+.icon {
+  width: 84px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.5rem 0.2rem 0.4rem;
+  background: none;
+  border: 1px solid transparent;
+  color: var(--ink);
+  text-decoration: none;
+  cursor: pointer;
+  font: inherit;
+  transition: transform 0.18s ease, background 0.15s ease, border-color 0.15s ease;
+}
+.icon svg {
+  width: 42px;
+  height: 48px;
+  filter: drop-shadow(2px 3px 0 rgba(0, 0, 0, 0.45));
+}
+.icon span {
+  font-family: var(--font-ui);
+  font-size: 0.64rem;
+  line-height: 1.2;
+  text-align: center;
+  padding: 0.1rem 0.3rem;
+  text-shadow: 0 1px 2px #000;
+  word-break: break-word;
+}
+
+.icon:hover,
+.icon:focus-visible {
+  transform: translateY(-3px) rotate(-3deg);
+  background: rgba(255, 176, 0, 0.09);
+  border-color: rgba(255, 176, 0, 0.45);
+  outline: none;
+}
+.icon:active { transform: translateY(0) scale(0.96); }
+
+.shake { animation: shake 0.3s linear; }
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-5px) rotate(-4deg); }
+  75% { transform: translateX(5px) rotate(4deg); }
+}
+
+@media (max-width: 1099px) {
+  /* icons become a row above the headline */
+  .icons {
+    position: static;
+    flex-direction: row;
+    gap: 0.4rem;
+    margin-bottom: 1.2rem;
+  }
+}

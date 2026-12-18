@@ -31,7 +31,7 @@
   display: flex;
   align-items: center;
   gap: 0.8rem;
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-ui);
   font-size: 0.68rem;
   color: var(--muted);
   transition: color 0.2s;
@@ -61,7 +61,7 @@
 }
 
 .label {
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-ui);
   font-size: 0.56rem;
   color: var(--accent);
   letter-spacing: 3px;
@@ -73,7 +73,7 @@
   border: 1px solid var(--border);
   color: var(--text);
   padding: 0.8rem 1rem;
-  font-family: 'Syne', sans-serif;
+  font-family: var(--font-ui);
   font-size: 0.85rem;
   outline: none;
   transition: border-color 0.2s;
@@ -82,3 +82,9 @@
 }
 .input:focus { border-color: rgba(255, 106, 0, 0.5); }
 .input::placeholder { color: var(--muted); font-size: 0.78rem; }
+
+/* mobile: single column (this section had no breakpoint, which stretched the whole page) */
+@media (max-width: 767px) {
+  .wrap { grid-template-columns: minmax(0, 1fr); gap: 2.5rem; }
+  .row { grid-template-columns: minmax(0, 1fr); }
+}

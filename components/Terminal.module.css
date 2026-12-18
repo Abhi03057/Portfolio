@@ -1,0 +1,119 @@
+/* handwritten nudge above the window */
+.caption {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.4rem;
+  margin: 0 0 0.9rem 1rem;
+  font-family: var(--font-hand);
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--amber);
+  transform: rotate(-2deg);
+}
+.arrow { width: 44px; height: 30px; flex: none; }
+
+/* ── state styling for the frame (class is applied by the OsWindow frame) ── */
+.focused.focused {
+  border-color: var(--amber);
+  box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 176, 0, 0.25);
+}
+
+/* ── screen ── */
+.screen {
+  height: 380px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0.8rem 1rem 1rem;
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--ink);
+  cursor: text;
+}
+.screen::-webkit-scrollbar { width: 6px; }
+
+.line {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  margin-bottom: 0.25rem;
+}
+
+.inputRow {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 0;
+  cursor: text;
+}
+.input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  padding: 0;
+  font: inherit;
+  color: var(--ink);
+  caret-color: var(--amber);
+}
+
+/* ── prompt colors ── */
+.prompt { white-space: nowrap; flex: none; }
+.user { color: var(--green); font-weight: 700; }
+.path { color: #6f93ff; font-weight: 700; }
+.dim { color: var(--ink-dim); }
+
+/* ── output building blocks (used by lib/terminal.tsx) ── */
+.cmd { color: var(--amber); font-weight: 700; }
+.hl { color: var(--amber); font-weight: 700; }
+.ok { color: var(--green); font-weight: 700; }
+.err { color: #ff6b57; }
+.link { color: var(--amber); text-decoration: underline; text-underline-offset: 3px; }
+.link:hover { color: var(--ink); }
+
+.title { color: var(--amber); font-weight: 700; margin-bottom: 0.15rem; }
+.gap { margin-top: 0.5rem; }
+.para { margin: 0 0 0.45rem; max-width: 70ch; }
+.pre { font-family: inherit; line-height: 1.25; color: var(--amber); margin: 0.2rem 0 0.4rem; }
+
+.helpRow {
+  display: grid;
+  grid-template-columns: 12ch minmax(0, 1fr);
+  gap: 1ch;
+}
+.listRow {
+  display: grid;
+  grid-template-columns: 3ch minmax(0, 1fr);
+  gap: 1ch;
+  margin-bottom: 0.2rem;
+}
+.bullet {
+  display: grid;
+  grid-template-columns: 2ch minmax(0, 1fr);
+  gap: 0.5ch;
+  margin-top: 0.2rem;
+}
+.skillList { color: var(--ink); }
+
+/* rm -rf / : red flicker */
+.panic.panic {
+  border-color: var(--red);
+  animation: panic 0.18s steps(2) infinite;
+}
+@keyframes panic {
+  0% { transform: translate(0, 0); filter: none; }
+  50% { transform: translate(-2px, 1px); filter: hue-rotate(-20deg) brightness(1.2); }
+  100% { transform: translate(2px, -1px); filter: none; }
+}
+
+@media (max-width: 767px) {
+  .caption { margin-left: 0.2rem; font-size: 1.45rem; }
+  .screen {
+    height: 340px;
+    font-size: 0.72rem;
+    padding: 0.7rem 0.75rem 0.9rem;
+  }
+  /* 16px stops iOS from zooming the page when the input is focused */
+  .input { font-size: 16px; }
+  .user, .user + .dim { display: none; } /* "~$" is enough on a phone */
+  .helpRow { grid-template-columns: 10ch minmax(0, 1fr); }
+}

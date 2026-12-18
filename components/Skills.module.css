@@ -5,7 +5,7 @@
 }
 
 .cat {
-  font-family: 'Space Mono', monospace;
+  font-family: var(--font-ui);
   font-size: 0.56rem;
   color: var(--accent3);
   letter-spacing: 4px;
@@ -18,21 +18,9 @@
 .row {
   display: flex;
   align-items: center;
-  justify-content: space-between;
   padding: 0.5rem 0;
   border-bottom: 1px solid rgba(31, 21, 16, 0.9);
 }
 .row:last-child { border-bottom: none; }
 
 .name { font-size: 0.8rem; color: var(--text); }
-
-.track {
-  width: 64px;
-  height: 2px;
-  background: var(--border);
-}
-
-.fill {
-  height: 100%;
-  background: linear-gradient(90deg, var(--accent), var(--accent2));
-}
