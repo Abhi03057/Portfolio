@@ -99,7 +99,8 @@ const FILTERS: Array<{ key: string; label: string; test: (e: Entry) => boolean }
 export default function Experience() {
   const uid = useId()
   const [filter, setFilter] = useState('all')
-  const [open, setOpen] = useState<Record<string, boolean>>({})
+  // the newest role starts expanded; the rest stay collapsed
+  const [open, setOpen] = useState<Record<string, boolean>>(() => (entries[0] ? { [entries[0].id]: true } : {}))
 
   const active = FILTERS.filter((f) => f.key === filter)[0] || FILTERS[0]
   const shown = entries.filter(active.test)
@@ -143,7 +144,7 @@ export default function Experience() {
         </div>
 
         <p className={styles.meta} aria-live="polite">
-          # showing {shown.length} of {entries.length} entries · newest first · click a line to expand
+          # showing {shown.length} of {entries.length} entries · newest first · click a line to expand or collapse
         </p>
 
         <ol className={styles.list}>
