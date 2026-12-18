@@ -1,0 +1,28 @@
+.box { padding: 1rem 0.4rem 0.6rem; }
+.code {
+  margin: 0;
+  font-family: var(--font-marker);
+  font-size: clamp(3.4rem, 12vw, 6rem);
+  line-height: 1;
+  color: var(--amber);
+  transform: rotate(-3deg);
+  display: inline-block;
+}
+.title {
+  margin: 0.8rem 0 1.2rem;
+  font-size: clamp(1.1rem, 3vw, 1.6rem);
+  font-weight: 800;
+  color: var(--ink);
+}
+.log {
+  margin: 0 0 1.6rem;
+  padding: 0.9rem 1rem;
+  background: #000;
+  border: 1px solid var(--panel-2);
+  color: var(--ink-dim);
+  font-family: var(--font-ui);
+  font-size: 0.74rem;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+.actions { display: flex; flex-wrap: wrap; gap: 0.8rem; }

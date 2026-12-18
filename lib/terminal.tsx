@@ -3,6 +3,7 @@ import s from '@/components/Terminal.module.css'
 import { prefillMail } from './mailDraft'
 import { certs, contact, experience, plain, profile, projects, skillGroups } from './data'
 import { kadakReact, unlock } from './os'
+import { projectHref } from './routes'
 
 /* ─────────────────────────────────────────────
    terminal command registry.
@@ -159,8 +160,13 @@ const PUBLIC: Command[] = [
                 <Dim>code:</Dim> <A href={p.link}>{p.link.replace('https://', '')}</A>
               </div>
             )}
+            <div className={s.gap}>
+              <Dim>opening {projectHref(p)} ...</Dim>
+            </div>
           </div>
         )
+        ctx.setBusy(true)
+        ctx.later(900, () => window.location.assign(projectHref(p)))
         return
       }
       ctx.print(

@@ -37,10 +37,10 @@ export default function Dock() {
   const go = (e: React.MouseEvent, app: AppId) => {
     const section = APPS[app].section
     if (!section) return // resume: let the link open the pdf
-    e.preventDefault()
     playSound('click')
     const el = document.getElementById(section)
-    if (!el) return
+    if (!el) return // on a project / certificate page: let the link go to the home page section
+    e.preventDefault()
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'start' })
   }
@@ -56,7 +56,7 @@ export default function Dock() {
             <li key={app} className={isResume ? styles.afterSep : undefined}>
               <a
                 className={`${styles.item} ${isActive ? styles.active : ''}`}
-                href={isResume ? profile.resume : `#${info.section}`}
+                href={isResume ? profile.resume : `/#${info.section}`}
                 target={isResume ? '_blank' : undefined}
                 rel={isResume ? 'noopener noreferrer' : undefined}
                 aria-current={isActive ? 'true' : undefined}

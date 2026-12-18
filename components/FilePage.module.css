@@ -1,0 +1,82 @@
+/* ── a page that is one big open file (project / certificate / 404) ── */
+.main {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: calc(30px + 2.2rem) 2rem 3rem; /* clear the fixed 30px menu bar */
+  min-height: calc(100vh - 92px);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-bottom: 1rem;
+  font-family: var(--font-ui);
+  font-size: 0.72rem;
+  color: var(--ink-dim);
+  text-decoration: none;
+  border-bottom: 1px dashed transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+.back:hover,
+.back:focus-visible {
+  color: var(--amber);
+  border-color: var(--amber);
+  outline: none;
+}
+
+.win { animation: open 0.22s cubic-bezier(0.2, 0.9, 0.3, 1.15); }
+.body { padding: 1.6rem 1.8rem 2rem; }
+
+/* ── prev / next ── */
+.pager {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 1.4rem;
+}
+.pageLink {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+  padding: 0.8rem 1rem;
+  border: 2px solid var(--panel-2);
+  background: rgba(27, 24, 16, 0.7);
+  color: var(--ink);
+  text-decoration: none;
+  font-family: var(--font-ui);
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.45);
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.pageLink:hover,
+.pageLink:focus-visible {
+  border-color: var(--amber);
+  transform: translateY(-2px);
+  outline: none;
+}
+.pageNext { text-align: right; }
+.pageDir {
+  font-size: 0.6rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--amber);
+}
+.pageName {
+  font-size: 0.82rem;
+  font-weight: 700;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@keyframes open {
+  from { opacity: 0; transform: scale(0.97) translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+@media (max-width: 767px) {
+  .main { padding: calc(30px + 1.2rem) 0.8rem 2rem; }
+  .body { padding: 1.2rem 1rem 1.6rem; }
+  .pageLink { padding: 0.7rem 0.8rem; }
+}

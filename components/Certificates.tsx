@@ -1,12 +1,11 @@
 'use client'
-import { useEffect, useRef, useState } from 'react'
+import Link from 'next/link'
 import styles from './Certificates.module.css'
 import Trophy from './TrophyIcons'
-import { certs, type Cert } from '@/lib/data'
-import { hostOf, kindFor, slugOf, typeFor } from '@/lib/certMeta'
+import { certs } from '@/lib/data'
+import { kindFor, typeFor } from '@/lib/certMeta'
 import { SECRETS_TOTAL, playSound, useOS } from '@/lib/os'
-import { closeWin, openWin } from '@/lib/windows'
-import { useIsMobile } from '@/lib/useMedia'
+import { certHref } from '@/lib/routes'
 
 const ROOT = '~/abhyuday_os/trophies/'
 
@@ -27,55 +26,13 @@ function Pips({ n, total, cls }: { n: number; total: number; cls: string }) {
   )
 }
 
-export default function Certificates({ initial, popped }: { initial?: string; popped?: boolean }) {
-  const [open, setOpen] = useState<string | null>(initial || null)
-  const mobile = useIsMobile()
+/** the trophies/ shelf. each certificate links to its own page, /certs/[slug] */
+export default function Certificates() {
   const { secrets } = useOS()
-
-  const rootRef = useRef<HTMLDivElement>(null)
-  const backRef = useRef<HTMLButtonElement>(null)
-  const cardRefs = useRef<Record<string, HTMLButtonElement | null>>({})
-  const lastOpened = useRef<string | null>(null)
-  const fromSheet = !!initial // opened straight into a detail sheet (phone)
-
-  const current = open ? certs.filter((c) => c.title === open)[0] : undefined
   const unlocked = certs.length // every certificate in the data is earned; the locked slot is extra
 
-  /* open a certificate: inline on desktop, as a full-screen sheet on a phone */
-  const openCert = (title: string) => {
-    playSound('click')
-    lastOpened.current = title
-    if (mobile && !popped) openWin('trophies', title)
-    else setOpen(title)
-  }
-  const goBack = () => {
-    playSound('click')
-    if (fromSheet) closeWin('trophies')
-    else setOpen(null)
-  }
-
-  /* keyboard: Enter on a card moves focus into the detail; back returns focus to that card */
-  useEffect(() => {
-    if (current) {
-      const t = setTimeout(() => backRef.current?.focus({ preventScroll: true }), 0)
-      const root = rootRef.current
-      if (root) {
-        if (popped) {
-          if (root.parentElement) root.parentElement.scrollTop = 0
-        } else {
-          const sec = root.closest('section')
-          if (sec && sec.getBoundingClientRect().top < 30) sec.scrollIntoView({ block: 'start' })
-        }
-      }
-      return () => clearTimeout(t)
-    }
-    const back = lastOpened.current && cardRefs.current[lastOpened.current]
-    lastOpened.current = null
-    if (back) back.focus()
-  }, [current, popped])
-
   return (
-    <div className="section" ref={rootRef}>
+    <div className="section">
       <div className={`sec-header ${styles.head}`}>
         <div className="sec-eyebrow">
           <span className="sec-num">05</span>
@@ -86,9 +43,6 @@ export default function Certificates({ initial, popped }: { initial?: string; po
       </div>
 
       <div className={styles.fm}>
-        {current ? (
-          <Detail c={current} index={certs.indexOf(current) + 1} backRef={backRef} onBack={goBack} />
-        ) : (
           <>
             <div className={styles.bar}>
               <span className={styles.where}>
@@ -111,14 +65,9 @@ export default function Certificates({ initial, popped }: { initial?: string; po
                       <div className={styles.plate}><Trophy kind={kind} size={62} /></div>
                       <p className={styles.eyebrow}>{String(i + 1).padStart(2, '0')} · {typeFor(c)}</p>
                       <h3 className={styles.name}>
-                        <button
-                          type="button"
-                          className={styles.open}
-                          ref={(el) => { cardRefs.current[c.title] = el }}
-                          onClick={() => openCert(c.title)}
-                        >
+                        <Link href={certHref(c)} className={styles.open} onClick={() => playSound('click')}>
                           {c.title}
-                        </button>
+                        </Link>
                       </h3>
                       <p className={styles.issuer}>{c.issuer}</p>
                       <p className={styles.sub}>
@@ -158,79 +107,7 @@ export default function Certificates({ initial, popped }: { initial?: string; po
               <span className={styles.hint}>{hintFor(secrets.length)}</span>
             </div>
           </>
-        )}
       </div>
     </div>
-  )
-}
-
-function Detail({
-  c,
-  index,
-  backRef,
-  onBack,
-}: {
-  c: Cert
-  index: number
-  backRef: React.RefObject<HTMLButtonElement>
-  onBack: () => void
-}) {
-  const kind = kindFor(c)
-  const host = c.link ? hostOf(c.link) : ''
-  return (
-    <>
-      <div className={styles.bar}>
-        <button type="button" className={`${styles.tbtn} ${styles.backBtn}`} ref={backRef} onClick={onBack}>
-          <span aria-hidden="true">←</span> back
-        </button>
-        <span className={styles.path} aria-hidden="true">{ROOT}{slugOf(c.title)}/</span>
-      </div>
-
-      <article className={styles.detail}>
-        <header className={styles.dHead}>
-          <div className={`${styles.dMedal} ${styles[kind]}`}><Trophy kind={kind} size={92} /></div>
-          <div className={styles.dTitleBox}>
-            <p className={styles.eyebrow}>{String(index).padStart(2, '0')} / {String(certs.length).padStart(2, '0')} · {typeFor(c)}</p>
-            <h3 className={styles.dTitle}>{c.title}</h3>
-            <p className={styles.dIssuer}>{c.issuer}</p>
-            {c.link && (
-              <div className={styles.dActions}>
-                <a className={`${styles.btn} ${styles.btnFill}`} href={c.link} target="_blank" rel="noopener noreferrer">
-                  view certificate <span aria-hidden="true">↗</span>
-                  <span className={styles.srOnly}> (opens in a new tab)</span>
-                </a>
-                {host && <span className={styles.host}>opens {host}</span>}
-              </div>
-            )}
-          </div>
-        </header>
-
-        <dl className={styles.facts}>
-          <div>
-            <dt>issued by</dt>
-            <dd>{c.issuer}</dd>
-          </div>
-          <div>
-            <dt>program</dt>
-            <dd>{c.sub}</dd>
-          </div>
-          {c.date && (
-            <div>
-              <dt>date</dt>
-              <dd>{c.date}</dd>
-            </div>
-          )}
-        </dl>
-
-        {c.skills && c.skills.length > 0 && (
-          <section className={styles.dSec}>
-            <h4 className={styles.dLabel}>skills it covered</h4>
-            <div className={styles.chips}>
-              {c.skills.map((s) => <span key={s} className="stk">{s}</span>)}
-            </div>
-          </section>
-        )}
-      </article>
-    </>
   )
 }
