@@ -25,7 +25,7 @@ export default function Trophy({ kind, size = 64 }: Props) {
           <g fill="#d1301f" stroke={INK} strokeWidth="2.500">
             {Array.from({ length: 10 }).map((_, i) => {
               const a = (i / 10) * Math.PI * 2
-              return <circle key={i} cx={32 + Math.cos(a) * 17} cy={26 + Math.sin(a) * 17} r="6" />
+              return <circle key={i} cx={(32 + Math.cos(a) * 17).toFixed(2)} cy={(26 + Math.sin(a) * 17).toFixed(2)} r="6" />
             })}
           </g>
           <circle cx="32" cy="26" r="15" fill="#d1301f" />

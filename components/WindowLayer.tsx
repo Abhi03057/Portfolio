@@ -19,9 +19,9 @@ const CONTENT: Record<WindowApp, (w: PopWin) => ReactNode> = {
   terminal: () => <Terminal chrome={false} />,
   about: () => <About />,
   career: () => <Experience />,
-  projects: (w) => <Projects key={w.arg || ''} popped initial={w.arg} />,
+  projects: () => <Projects />,
   skills: () => <Skills />,
-  trophies: (w) => <Certificates key={w.arg || ''} popped initial={w.arg} />,
+  trophies: () => <Certificates />,
   mail: () => <Contact />,
 }
 
@@ -76,17 +76,24 @@ function PopWindow({ win, isFront, mobile }: { win: PopWin; isFront: boolean; mo
         <span className={frame.dots}>
           <button
             type="button"
-            className={`${frame.dot} ${frame.red} ${frame.dotBtn}`}
+            className={`${frame.dot} ${frame.red} ${frame.dotBtn} ${styles.closeDot}`}
             onClick={() => closeWin(win.app)}
             aria-label={`close ${info.label}`}
             title="close"
-          />
+          >
+            <span aria-hidden="true">✕</span>
+          </button>
           <i className={`${frame.dot} ${frame.amber}`} aria-hidden="true" />
           <i className={`${frame.dot} ${frame.green}`} aria-hidden="true" />
         </span>
         <span className={frame.title}>{info.title}</span>
-        <button type="button" className={`${frame.closeBtn} ${styles.closeText}`} onClick={() => closeWin(win.app)}>
-          ✕ close
+        <button
+          type="button"
+          className={`${frame.closeBtn} ${styles.closeText}`}
+          onClick={() => closeWin(win.app)}
+          title="close (Esc)"
+        >
+          <span aria-hidden="true">✕</span> close
         </button>
       </div>
       <div className={styles.body}>{CONTENT[win.app](win)}</div>

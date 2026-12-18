@@ -2,7 +2,8 @@
 .pop {
   position: fixed;
   width: min(680px, calc(100vw - 24px));
-  max-height: 78vh;
+  /* stay clear of the dock at the bottom, so the whole window (and its scrollbar) is reachable */
+  max-height: min(78vh, calc(100vh - 190px));
   display: flex;
   flex-direction: column;
   background: #0b0b0c;
@@ -29,7 +30,39 @@
 .body :global(.section) { padding: 1.6rem 1.4rem 2rem; }
 .body :global(.tinted) { background: transparent; backdrop-filter: none; }
 
-.closeText { display: none; }
+/* a clearly labelled close button on every screen size (the red dot alone was too easy to miss) */
+.closeText {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  font-weight: 700;
+  border-color: rgba(209, 48, 31, 0.7);
+}
+.closeText:hover,
+.closeText:focus-visible {
+  color: #fff;
+  background: var(--red);
+  border-color: var(--red);
+}
+
+/* the red dot in a pop-out is a real button: bigger, with an ✕ so it reads as "close" */
+.closeDot {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 9px;
+  line-height: 1;
+  font-weight: 800;
+  color: rgba(27, 24, 16, 0.85);
+}
+.closeDot::after {
+  /* invisible 28px hit area around the dot */
+  content: '';
+  position: absolute;
+  inset: -7px;
+}
 
 @keyframes pop {
   from { opacity: 0; transform: scale(0.94) translateY(8px); }
@@ -54,7 +87,8 @@
     box-shadow: none;
     animation: sheet 0.22s ease-out;
   }
-  .dragBar { cursor: default; }
-  .closeText { display: inline-block; }
+  .dragBar { cursor: default; padding-top: 0.4rem; padding-bottom: 0.4rem; }
+  /* thumb-sized on phones (the bar sits above the scrolling body, so it never scrolls away) */
+  .closeText { min-height: 44px; min-width: 44px; padding: 0 1rem; font-size: 0.78rem; }
   .body :global(.section) { padding: 1.4rem 1.1rem 6rem; }
 }
